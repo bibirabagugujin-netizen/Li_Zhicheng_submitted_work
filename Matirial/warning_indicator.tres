@@ -1,0 +1,46 @@
+[gd_resource type="VisualShader" load_steps=4 format=3 uid="uid://cnefpoxwuixe3"]
+
+[ext_resource type="Texture2D" uid="uid://btss0le40lpo2" path="res://textures/SolarDangerBold.png" id="1_u64so"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ysjwb"]
+output_port_for_preview = 4
+expanded_output_ports = [0]
+texture = ExtResource("1_u64so")
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_mlomv"]
+output_port_for_preview = 0
+parameter_name = "Color"
+
+[resource]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+uniform vec4 Color : source_color;
+uniform sampler2D tex_frg_2;
+
+
+
+void fragment() {
+// ColorParameter:3
+	vec4 n_out3p0 = Color;
+
+
+// Texture2D:2
+	vec4 n_out2p0 = texture(tex_frg_2, UV);
+	float n_out2p4 = n_out2p0.a;
+
+
+// Output:0
+	COLOR.rgb = vec3(n_out3p0.xyz);
+	COLOR.a = n_out2p4;
+
+
+}
+"
+mode = 1
+flags/light_only = false
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_ysjwb")
+nodes/fragment/2/position = Vector2(-200, 460)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_mlomv")
+nodes/fragment/3/position = Vector2(-220, 80)
+nodes/fragment/connections = PackedInt32Array(2, 4, 0, 1, 3, 0, 0, 0)

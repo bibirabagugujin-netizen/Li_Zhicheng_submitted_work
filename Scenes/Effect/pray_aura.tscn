@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://dwyey2ajqpfdp"]
+
+[ext_resource type="Shader" uid="uid://mugkr57yqwnb" path="res://Matirial/pray_aura.tres" id="1_6q4lp"]
+[ext_resource type="Texture2D" uid="uid://dfn7bm4bkejni" path="res://textures/T_VFX_Heal7.png" id="2_o8io5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ohtes"]
+render_priority = 0
+shader = ExtResource("1_6q4lp")
+shader_parameter/main_color = Color(0.78299, 0.75276, 3.85046e-07, 1)
+shader_parameter/transparency_texture = ExtResource("2_o8io5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_tmwlr"]
+size = Vector2(5, 8)
+
+[node name="PrayAura" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0364623, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_ohtes")
+mesh = SubResource("QuadMesh_tmwlr")

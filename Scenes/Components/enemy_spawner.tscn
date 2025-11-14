@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://bb278kof1ur47"]
+
+[ext_resource type="Script" uid="uid://fncu3mpj3xu8" path="res://Scenes/Components/enemy_spawner.gd" id="1_y37r8"]
+[ext_resource type="Texture2D" uid="uid://btmuadhqi75yw" path="res://textures/MaterialSymbolsLightDangerousOutlineRounded.png" id="2_n6dgb"]
+[ext_resource type="PackedScene" uid="uid://bhnmwd2jvxr5b" path="res://Scenes/UI/warning_indicator.tscn" id="3_ws7pr"]
+[ext_resource type="Shader" uid="uid://cnefpoxwuixe3" path="res://Matirial/warning_indicator.tres" id="4_2j4pr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s6dek"]
+resource_local_to_scene = true
+shader = ExtResource("4_2j4pr")
+shader_parameter/Color = Color(1, 1, 0.25, 1)
+
+[node name="EnemySpawner" type="Node3D" groups=["Spawner"]]
+script = ExtResource("1_y37r8")
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 0)
+size = Vector3(10, 10, 10)
+texture_albedo = ExtResource("2_n6dgb")
+cull_mask = 512
+
+[node name="WarningIndicator" parent="." instance=ExtResource("3_ws7pr")]
+material = SubResource("ShaderMaterial_s6dek")

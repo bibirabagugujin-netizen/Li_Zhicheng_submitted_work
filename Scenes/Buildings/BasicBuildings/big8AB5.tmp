@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://roqwovbe8djj"]
+
+[ext_resource type="PackedScene" uid="uid://cex88501j30ai" path="res://blendfile/BigHouse.glb" id="1_3b2cl"]
+[ext_resource type="Script" path="res://Scenes/Buildings/BasicBuildings/big_house.gd" id="1_d5wjl"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_qy66r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpk1y"]
+size = Vector3(3, 3, 3)
+
+[node name="BigHouse" type="Node3D"]
+script = ExtResource("1_d5wjl")
+building_name = "big_house"
+upgrade_name_1 = "n"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+
+[node name="BigHouse" parent="." instance=ExtResource("1_3b2cl")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_qy66r")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("BoxShape3D_wpk1y")

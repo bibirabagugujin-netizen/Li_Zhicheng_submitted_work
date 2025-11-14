@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://cmx8ltwxsfwn7"]
+
+[ext_resource type="Shader" path="res://Matirial/post_process_moebius.gdshader" id="1_vxbpj"]
+[ext_resource type="Texture2D" uid="uid://b2ibhuompyy1k" path="res://textures/hatch.png" id="2_st7uf"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8fu31"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ynpun"]
+seamless = true
+noise = SubResource("FastNoiseLite_8fu31")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vxbpj")
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/edge_threshold = 0.015
+shader_parameter/depth_edge_strength = 2.0
+shader_parameter/normal_edge_strength = 0.05
+shader_parameter/luminance_edge1 = 0.4
+shader_parameter/luminance_edge2 = 0.14
+shader_parameter/luminance_edge3 = 0.067
+shader_parameter/hatch_scale = 0.001
+shader_parameter/hatch_color = Color(0, 0, 0, 1)
+shader_parameter/hatch_distorted_factor = 0.1
+shader_parameter/hatch_texture = ExtResource("2_st7uf")
+shader_parameter/noise_offset_intensity = 0.002
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_ynpun")

@@ -1,0 +1,114 @@
+[gd_scene load_steps=18 format=3 uid="uid://djj1bcduqxu"]
+
+[ext_resource type="PackedScene" uid="uid://cxq7kvxw07xb" path="res://blendfile/JewelryCutter.glb" id="1_cvtkd"]
+[ext_resource type="Script" uid="uid://bbq4ekjpi7eea" path="res://Scenes/Buildings/ProductiveBuilding/forge.gd" id="1_rhx6l"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_8y065"]
+[ext_resource type="PackedScene" uid="uid://d17mprfwp48by" path="res://Scenes/Components/visual_avtive.tscn" id="2_yyh73"]
+[ext_resource type="PackedScene" uid="uid://b1gplpxev3du8" path="res://Scenes/Components/activeable_component.tscn" id="3_3i6ld"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="4_ctknl"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="5_0v1a3"]
+[ext_resource type="PackedScene" uid="uid://ckl4kilxhbqjx" path="res://Scenes/Components/hurt_area.tscn" id="6_r0ukn"]
+[ext_resource type="PackedScene" uid="uid://dh6ka61lcqr0g" path="res://Scenes/Components/head.tscn" id="7_ibnat"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qmhoc"]
+vertex_color_use_as_albedo = true
+subsurf_scatter_strength = 0.81
+grow = true
+grow_amount = 0.4
+
+[sub_resource type="PrismMesh" id="PrismMesh_pye4u"]
+material = SubResource("StandardMaterial3D_qmhoc")
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="Curve" id="Curve_0cvku"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 100), 275.123, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_kvv4p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.252708, 0.75997), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pqpe0"]
+offsets = PackedFloat32Array(0, 0.586345)
+colors = PackedColorArray(0.108766, 0.518288, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vgaso"]
+height = 0.5
+radius = 5.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xiis"]
+size = Vector3(4, 10, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjguc"]
+size = Vector3(6, 8, 6)
+
+[node name="JewelryCutter" type="Node3D" groups=["ActiveableBuilding", "Buildings", "SaveableBuilding"]]
+script = ExtResource("1_rhx6l")
+mode_1_name = "n"
+mode_2_name = "n"
+mode_3_name = "n"
+mode_4_name = "n"
+producing_agate = 4
+menu_name = "ProductiveBuildingMenu"
+building_name = "jewelry_cutter"
+upgrade_name_1 = "big_jewelry_cutter"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+building_type = 2
+
+[node name="VisualAvtive" parent="." instance=ExtResource("2_yyh73")]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.90306, 1.24927, -0.623186)
+lifetime = 1.2
+explosiveness = 0.7
+lifetime_randomness = 0.4
+mesh = SubResource("PrismMesh_pye4u")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+gravity = Vector3(0, -0.3, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+angular_velocity_min = 40.0
+angular_velocity_max = 180.0
+damping_min = 100.0
+damping_max = 100.0
+damping_curve = SubResource("Curve_0cvku")
+scale_amount_curve = SubResource("Curve_kvv4p")
+color_ramp = SubResource("Gradient_pqpe0")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.969739, -0.85942, -0.666023)
+light_color = Color(0, 0.847333, 0.879896, 1)
+
+[node name="JewelryCutter" parent="." instance=ExtResource("1_cvtkd")]
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_8y065")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_vgaso")
+
+[node name="ActiveableComponent" parent="." instance=ExtResource("3_3i6ld")]
+
+[node name="AuraGlowing" parent="." instance=ExtResource("4_ctknl")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("5_0v1a3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.58028, 0)
+max_health = 200
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionComponent" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0287399, 3.71497, -0.00805092)
+shape = SubResource("BoxShape3D_1xiis")
+
+[node name="HurtArea" parent="." instance=ExtResource("6_r0ukn")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95233, 0)
+shape = SubResource("BoxShape3D_jjguc")
+
+[node name="Head" parent="." instance=ExtResource("7_ibnat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1226, 0)

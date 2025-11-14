@@ -1,0 +1,57 @@
+[gd_scene load_steps=11 format=3 uid="uid://c1dro0demt1do"]
+
+[ext_resource type="PackedScene" uid="uid://rga6j1rfnjb4" path="res://blendfile/HeroStatue.glb" id="1_2hwi7"]
+[ext_resource type="Script" uid="uid://ces4qbmij6vwq" path="res://Scenes/Buildings/GreatBuildings/hero_statue.gd" id="1_onsqu"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_umlag"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="4_b7vr6"]
+[ext_resource type="PackedScene" uid="uid://ckl4kilxhbqjx" path="res://Scenes/Components/hurt_area.tscn" id="5_4eya2"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="5_a0yid"]
+[ext_resource type="PackedScene" uid="uid://dh6ka61lcqr0g" path="res://Scenes/Components/head.tscn" id="6_mmc03"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_okiwp"]
+height = 0.5
+radius = 7.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nrbis"]
+size = Vector3(8, 10, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ysc1j"]
+size = Vector3(8, 15, 8)
+
+[node name="HeroStatue" type="Node3D" groups=["Buildings", "SaveableBuilding", "Statue"]]
+script = ExtResource("1_onsqu")
+menu_name = "GreatBuildingMenu"
+building_name = "hero_statue"
+upgrade_name_1 = "n"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+building_type = 2
+
+[node name="HeroStatue" parent="." instance=ExtResource("1_2hwi7")]
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_umlag")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_okiwp")
+
+[node name="AuraGlowing" parent="." instance=ExtResource("4_b7vr6")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("5_a0yid")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.5803, 0)
+max_health = 0.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionComponent" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0287399, 3.71497, -0.00805092)
+shape = SubResource("BoxShape3D_nrbis")
+
+[node name="HurtArea" parent="." instance=ExtResource("5_4eya2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.95233, 0)
+shape = SubResource("BoxShape3D_ysc1j")
+
+[node name="Head" parent="." instance=ExtResource("6_mmc03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1226, 0)

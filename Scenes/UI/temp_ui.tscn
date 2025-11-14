@@ -1,0 +1,124 @@
+[gd_scene load_steps=3 format=3 uid="uid://ct25nb52e2nh3"]
+
+[ext_resource type="Script" uid="uid://inirpw0f2xj8" path="res://Scenes/UI/temp_ui.gd" id="1_d55ld"]
+[ext_resource type="Theme" uid="uid://d2hythucsqfi5" path="res://Assets/Theme/Fornt_theme.tres" id="2_g4whb"]
+
+[node name="TempUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_d55ld")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+anchor_left = 0.209375
+anchor_top = 0.24375
+anchor_right = 0.79375
+anchor_bottom = 0.765625
+theme_override_colors/font_color = Color(0.273873, 0.273873, 0.273873, 1)
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="TutorialLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0015625
+anchor_top = 0.00185185
+anchor_right = 0.580208
+anchor_bottom = 1.11944
+offset_right = 6.10352e-05
+theme = ExtResource("2_g4whb")
+text = "··操作：
+矢印キーで移動、Spaceキーで調べる／操作、Escキーで戻る、Altキーでシーンの【詳細】を表示。
+建物と交互していないときにSpaceキーを長押しすると、現在の【時間帯】を終了できます。
+··詳細：
+基礎の上に立つ緑・青・紫・白の光柱は、それぞれ小型・中型・大型・特殊の基礎を表しています。
+建築業者の薄緑の光柱と赤の光柱は、建物のオン／オフ状態を示します。白い光柱はスイッチ機能のない建物です。
+赤い「！」は今夜に敵が出現することを、黄色の「！」は明日の夜に出現することを示します。
+薄灰色の円は防衛タワーの攻撃範囲を示します。
+··プレイヤー：
+夜間、敵に近づくと自動で攻撃します。Spaceキーで現在装備中のスキルを使用します。
+··時間帯：
+ゲームは「朝」「午後」「夜」の三つの時間帯に分かれています。
+朝は安全にすべての生産活動を行えます。
+午後に計画した作業は、夜を越えた後に完了しますが、追加の【労働力】を消費します。
+夜になると敵が襲来します。すべての敵を倒すと夜が明け、自動的に朝に戻ります。
+··最初の三日間は敵が出現しません。
+··基礎：
+基礎には「小型」「中型」「大型」「特殊」の四種類があります。
+それぞれ建設できる建物の種類が異なります。
+中型基礎には小型基礎の建物を建てることができ、
+大型基礎には小型・中型の建物を建てることができます。
+特殊基礎には特定の建物（例：城壁）しか建てられません。
+··工事現場：
+【基礎】で建物を選択すると、まず対応する工事現場が生成されます。
+完成するまでに一定回数の作業が必要です。
+··労働力：
+住宅を建てると、翌朝に【労働力】が補充されます。
+建設や生産施設・防衛施設の稼働には労働力を消費します。
+所持している労働力を超えて消費すると、現在の時間帯を終了できません。
+··資源：
+資源は6種類あり、対応する建物で生産できます。
+金属／火薬／琥珀は、それぞれ「溶鉱炉」「錬金工房」「宝石加工台」で生産されます。
+鋼鉄／金／ルビーは、それぞれの上位施設で生産されます。
+··勝利条件：
+十分な【資源】を集め、神殿に奉納するとゲームクリアです。
+··敗北条件：
+神殿が破壊されるか、【プレイヤー】が死亡すると敗北となります。
+（テスト版では敗北せず、代わりに嘲笑のメッセージが表示されます）
+··セーブ：
+毎晩が明けて朝になると自動でセーブされます。
+右下のボタンをクリックすると、その日の朝から再開できます。"
+metadata/_edit_use_anchors_ = true
+
+[node name="defualt_label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.000520833
+anchor_top = 0.963889
+anchor_right = 0.159375
+anchor_bottom = 0.998148
+theme_override_colors/font_color = Color(0.262932, 0.262932, 0.262932, 1)
+theme_override_font_sizes/font_size = 12
+text = "Pキーを押してゲーム説明を表示
+早期テスト版　version0.1"
+metadata/_edit_use_anchors_ = true
+
+[node name="SmallLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -27.0
+offset_top = 50.0
+offset_right = 28.0
+offset_bottom = 73.0
+grow_horizontal = 2
+theme = ExtResource("2_g4whb")
+
+[node name="GuideLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -416.0
+offset_top = 76.0
+offset_bottom = 213.0
+grow_horizontal = 0
+theme = ExtResource("2_g4whb")
+text = "基本ガイド
+本作にはチュートリアルがないため、簡単な案内を記しておきます。
+
+··十分な住宅を建てて、労働力を確保しましょう。
+··使用しない防衛タワーはオフにして、労働力を節約しましょう。
+··生産施設を残業（加班）させる方が、新しく建てるより効率的な場合が多いです。
+··神殿への奉納に必要な資源をできるだけ早く集め、ゲームを終わらせましょう。敵は時間とともに強くなります。"

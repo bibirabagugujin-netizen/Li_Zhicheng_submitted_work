@@ -1,0 +1,205 @@
+[gd_scene load_steps=27 format=3 uid="uid://o4wcx13piry8"]
+
+[ext_resource type="Script" uid="uid://ldiad45o7s4f" path="res://node_3d.gd" id="1_7ccc3"]
+[ext_resource type="PackedScene" uid="uid://dhu1egtu3il0v" path="res://Scenes/Projectile/MiniStandardProjectile.tscn" id="2_4xw6p"]
+[ext_resource type="Script" uid="uid://ku6353fhdyws" path="res://Scenes/Player/sub_viewport.gd" id="2_knixi"]
+[ext_resource type="PackedScene" uid="uid://dh6ka61lcqr0g" path="res://Scenes/Components/head.tscn" id="2_lnli1"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="3_d2l6c"]
+[ext_resource type="Shader" uid="uid://cnkpivwiyr4bg" path="res://Matirial/post_process_moebius.gdshader" id="3_xgrom"]
+[ext_resource type="Texture2D" uid="uid://b2ibhuompyy1k" path="res://textures/hatch.png" id="4_cbwhg"]
+[ext_resource type="Script" uid="uid://c752w7s7fddph" path="res://Scenes/Player/camera_3d.gd" id="4_yaxfh"]
+[ext_resource type="PackedScene" uid="uid://ckl4kilxhbqjx" path="res://Scenes/Components/hurt_area.tscn" id="6_0ymei"]
+[ext_resource type="PackedScene" uid="uid://ckuu4bmtbw03w" path="res://Scenes/Components/allies_targeting_component.tscn" id="8_fmbsd"]
+[ext_resource type="PackedScene" uid="uid://dwyey2ajqpfdp" path="res://Scenes/Effect/pray_aura.tscn" id="10_qhmxd"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_fa77h"]
+radius = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrp2n"]
+margin = 0.1
+size = Vector3(0.6, 1.5, 0.6)
+
+[sub_resource type="Curve" id="Curve_pwga3"]
+_data = [Vector2(0, 0), 0.0, 4.70993, 0, 0, Vector2(0.564014, 1), -0.122541, 0.0, 0, 0, Vector2(1, 1), 2.02656e-07, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dgjyy"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ds1qp"]
+seamless = true
+noise = SubResource("FastNoiseLite_dgjyy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chvha"]
+render_priority = 0
+shader = ExtResource("3_xgrom")
+shader_parameter/edge_color = Color(0, 0, 0, 1)
+shader_parameter/edge_threshold = 0.027
+shader_parameter/depth_edge_strength = 3.0
+shader_parameter/normal_edge_strength = 0.15
+shader_parameter/luminance_edge1 = 0.285
+shader_parameter/luminance_edge2 = 0.001
+shader_parameter/luminance_edge3 = 0.095
+shader_parameter/hatch_texture = ExtResource("4_cbwhg")
+shader_parameter/hatch_scale = 4.0
+shader_parameter/hatch_color = Color(0, 0, 0, 1)
+shader_parameter/hatch_distorted_factor = 1.39
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_ds1qp")
+shader_parameter/noise_offset_intensity = 0.001
+
+[sub_resource type="QuadMesh" id="QuadMesh_gdecu"]
+flip_faces = true
+size = Vector2(80, 80)
+center_offset = Vector3(0, 0, -300)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cbxfr"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4yt6a"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_teuf8"]
+shading_mode = 0
+albedo_color = Color(0.772084, 0.738577, 0.670853, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_n4er3"]
+material = SubResource("StandardMaterial3D_teuf8")
+
+[sub_resource type="Curve" id="Curve_bw0hy"]
+bake_resolution = 10
+_data = [Vector2(0, 1), 0.0, -0.10186, 0, 0, Vector2(1, 0), -2.30882, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_o0d4o"]
+viewport_path = NodePath("SubViewport2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_236u6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6ryp"]
+bg_color = Color(0, 0.717276, 0.380541, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Player" type="CharacterBody3D" groups=["Player"]]
+collision_layer = 2
+collision_mask = 549
+floor_max_angle = 0.349066
+script = ExtResource("1_7ccc3")
+regen_time = 3.0
+regen_per_sec = 30.0
+fire_cd = 0.6
+projectile = ExtResource("2_4xw6p")
+basic_damage = 10
+
+[node name="Head" parent="." instance=ExtResource("2_lnli1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.23448, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_fa77h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.799316, 0)
+shape = SubResource("BoxShape3D_xrp2n")
+
+[node name="CameraPiviot" type="Node3D" parent="."]
+transform = Transform3D(0.707107, -0.454519, 0.541675, 0, 0.766044, 0.642787, -0.707107, -0.454519, 0.541675, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPiviot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+projection = 1
+current = true
+size = 65.0
+script = ExtResource("4_yaxfh")
+curve = SubResource("Curve_pwga3")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="CameraPiviot/Camera3D"]
+transform = Transform3D(1, 0, -2.98023e-08, 2.98023e-08, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_chvha")
+mesh = SubResource("QuadMesh_gdecu")
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_d2l6c")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 3, 0)
+max_health = 300.0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49541, 0)
+billboard = 1
+texture = SubResource("ViewportTexture_cbxfr")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+script = ExtResource("2_knixi")
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport"]
+custom_minimum_size = Vector2(400, 80)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_bottom = 80.0
+grow_horizontal = 2
+max_value = 2.0
+show_percentage = false
+
+[node name="HurtArea" parent="." instance=ExtResource("6_0ymei")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0179858, 0.975368, 0.0154629)
+shape = SubResource("CapsuleShape3D_4yt6a")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 4
+lifetime = 0.5
+randomness = 0.61
+mesh = SubResource("SphereMesh_n4er3")
+spread = 180.0
+flatness = 1.0
+gravity = Vector3(0, 5, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.5
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("Curve_bw0hy")
+
+[node name="AlliesTargetingComponent" parent="." instance=ExtResource("8_fmbsd")]
+range = 20.0
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SkillCD" type="Timer" parent="."]
+one_shot = true
+
+[node name="SkillCdBar" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0391883, 1.24683, -1.71297e-09)
+billboard = 2
+texture = SubResource("ViewportTexture_o0d4o")
+
+[node name="PrayAura" parent="." instance=ExtResource("10_qhmxd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.03646, 0)
+
+[node name="SubViewport2" type="SubViewport" parent="."]
+transparent_bg = true
+
+[node name="SkillCdProgressiveBar" type="ProgressBar" parent="SubViewport2"]
+custom_minimum_size = Vector2(100, 20)
+offset_left = 402.0
+offset_top = 390.0
+offset_right = 705.0
+offset_bottom = 431.0
+rotation = -1.5708
+theme_override_styles/background = SubResource("StyleBoxFlat_236u6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_l6ryp")
+max_value = 5.0
+value = 3.0
+show_percentage = false
+
+[node name="PublicTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="RegenTimer" type="Timer" parent="."]
+one_shot = true

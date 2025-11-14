@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhnmwd2jvxr5b"]
+
+[ext_resource type="Material" uid="uid://bvw1lmxh7vmhd" path="res://Matirial/warning_indicator_material.tres" id="1_87osw"]
+[ext_resource type="Texture2D" uid="uid://btss0le40lpo2" path="res://textures/SolarDangerBold.png" id="1_302jp"]
+
+[node name="WarningIndicator" type="Sprite2D"]
+material = ExtResource("1_87osw")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_302jp")

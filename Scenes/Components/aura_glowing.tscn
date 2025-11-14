@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgcp46xpvhtwg"]
+
+[ext_resource type="Material" uid="uid://uoudobr8kns6" path="res://Matirial/aura_glowing_material.tres" id="1_a8hib"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_rxvod"]
+size = Vector2(5, 10)
+
+[node name="AuraGlowing" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38895, 0)
+visible = false
+material_override = ExtResource("1_a8hib")
+mesh = SubResource("QuadMesh_rxvod")

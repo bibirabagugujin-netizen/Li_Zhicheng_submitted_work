@@ -1,0 +1,107 @@
+[gd_scene load_steps=20 format=3 uid="uid://bi7jcfj7qjnon"]
+
+[ext_resource type="PackedScene" uid="uid://bnc0clqmtt231" path="res://blendfile/DefenceLab.glb" id="1_3x3q8"]
+[ext_resource type="Script" uid="uid://dk4kq4fn2jnri" path="res://Scenes/Buildings/ReserchBuildings/defence_lab.gd" id="1_bxk02"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_06svb"]
+[ext_resource type="PackedScene" uid="uid://d17mprfwp48by" path="res://Scenes/Components/visual_avtive.tscn" id="2_l6uhq"]
+[ext_resource type="PackedScene" uid="uid://bggp7h0oyo6h5" path="res://Scenes/Components/reserch_activeable_component.tscn" id="4_8hmpf"]
+[ext_resource type="PackedScene" uid="uid://b2wrdv4oh4ix6" path="res://Scenes/UI/reserch_phase_ui_3.tscn" id="5_0f7jw"]
+[ext_resource type="Script" uid="uid://cyyjftdb3ohk" path="res://Scenes/Components/reserch_activeable_component.gd" id="5_ib38x"]
+[ext_resource type="Script" uid="uid://cfspcbenrpkxa" path="res://Scenes/UI/reserch_phase_ui_3.gd" id="6_86gaj"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="8_5st10"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="9_ehdwu"]
+[ext_resource type="PackedScene" uid="uid://ckl4kilxhbqjx" path="res://Scenes/Components/hurt_area.tscn" id="10_0gwmx"]
+[ext_resource type="PackedScene" uid="uid://dh6ka61lcqr0g" path="res://Scenes/Components/head.tscn" id="11_lvk1o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sooi"]
+vertex_color_use_as_albedo = true
+grow_amount = 0.239
+
+[sub_resource type="SphereMesh" id="SphereMesh_hnyb8"]
+material = SubResource("StandardMaterial3D_1sooi")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="Curve" id="Curve_uscx8"]
+_data = [Vector2(0.0722022, 0), 0.0, 0.0, 0, 0, Vector2(0.472924, 0.903988), 1.51973, -1.45065, 0, 0, Vector2(0.902527, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_owr26"]
+offsets = PackedFloat32Array(0, 0.0722892, 0.51004, 0.951807, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.446853, 0.665134, 1, 1, 0.557085, 0.279851, 0.999981, 1, 0.925415, 0.407743, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xfbjy"]
+height = 0.5
+radius = 5.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ebcev"]
+size = Vector3(5, 10, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wiaru"]
+size = Vector3(6, 8, 6)
+
+[node name="DefenceLab" type="Node3D" groups=["ActiveableBuilding", "Buildings", "SaveableBuilding"]]
+script = ExtResource("1_bxk02")
+menu_name = "ReserchBuildingMenu"
+building_name = "defence_lab"
+upgrade_name_1 = "n"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+building_type = 2
+
+[node name="VisualAvtive" parent="." instance=ExtResource("2_l6uhq")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33509, 4.61511, 0)
+light_color = Color(0.728993, 0.450451, 0.710008, 1)
+light_energy = 4.568
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55153, 3, 0)
+explosiveness = 0.5
+mesh = SubResource("SphereMesh_hnyb8")
+emission_shape = 2
+emission_sphere_radius = 2.0
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 2, 0)
+scale_amount_curve = SubResource("Curve_uscx8")
+color_ramp = SubResource("Gradient_owr26")
+
+[node name="DefenceLab" parent="." instance=ExtResource("1_3x3q8")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_06svb")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_xfbjy")
+
+[node name="ReserchActiveableComponent" parent="." instance=ExtResource("4_8hmpf")]
+script = ExtResource("5_ib38x")
+
+[node name="reserch_phase_UI_3" parent="." instance=ExtResource("5_0f7jw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+visible = false
+script = ExtResource("6_86gaj")
+
+[node name="AuraGlowing" parent="." instance=ExtResource("8_5st10")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("9_ehdwu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.58028, 0)
+max_health = 400.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionComponent" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0287399, 3.71497, -0.00805092)
+shape = SubResource("BoxShape3D_ebcev")
+
+[node name="HurtArea" parent="." instance=ExtResource("10_0gwmx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95233, 0)
+shape = SubResource("BoxShape3D_wiaru")
+
+[node name="Head" parent="." instance=ExtResource("11_lvk1o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1226, 0)

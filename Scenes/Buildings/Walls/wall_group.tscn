@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://kcp2q6vgb6b"]
+
+[ext_resource type="Script" uid="uid://cxf1vbc463ai6" path="res://Scenes/Buildings/Walls/wall_group.gd" id="1_dovd1"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_d3s48"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="3_54kr2"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="4_klja1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ol2e2"]
+height = 0.5
+radius = 7.0
+
+[node name="WallGroup" type="Node3D" groups=["SaveableWallGroup"]]
+script = ExtResource("1_dovd1")
+menu_name = "BasicMenu"
+building_name = "wood_wall"
+upgrade_name_1 = "stone_wall"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+building_type = 4
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_d3s48")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_ol2e2")
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_54kr2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.57562, 0)
+max_health = 700.0
+
+[node name="AuraGlowing" parent="." instance=ExtResource("4_klja1")]

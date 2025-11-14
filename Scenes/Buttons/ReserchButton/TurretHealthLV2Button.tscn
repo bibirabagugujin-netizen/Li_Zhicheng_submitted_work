@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b21wpm73he70h"]
+
+[node name="TurretHealthLV2Button" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Turret
+HealthLV2"

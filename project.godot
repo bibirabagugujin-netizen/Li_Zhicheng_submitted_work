@@ -1,0 +1,168 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="TempleGuardianPrototypev0.1"
+run/main_scene="res://Scenes/MainScene/DemoScene.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+BuildingsAccessManager="*res://Scripts/BuildingsAccessManager.gd"
+ResorsesManager="*res://Scripts/ResorsesManager.gd"
+GlobalBackgroundTimer="*res://Scripts/GlobalBackgroundTimer.gd"
+GlobalManager="*res://Scripts/GlobalManager.gd"
+EmptyButton="*res://Scripts/EmptyButton.gd"
+ProductionManager="*res://Scripts/ProductionManager.gd"
+ReserchManager="*res://Scripts/ReserchManager.gd"
+Datatype="*res://Scripts/Datatype.gd"
+SiteMenu="*res://Scenes/UI/site_menu.tscn"
+DayAndNightManager="*res://Scenes/global_scene/DayAndNightManager.tscn"
+NavManager="*res://Scripts/NavManager.gd"
+BasicMenu="*res://Scenes/UI/basic_menu.tscn"
+TurretMenu="*res://Scenes/UI/turret_menu.tscn"
+GreatBuildingMenu="*res://Scenes/UI/great_building_menu.tscn"
+ReserchBuildingMenu="*res://Scenes/UI/reserch_building_menu.tscn"
+FoundationMenu="*res://Scenes/UI/foundation_menu.tscn"
+ProductiveBuildingMenu="*res://Scenes/UI/productive_building_menu.tscn"
+DedicatedFoundationMenu="*res://Scenes/UI/dedicated_foundation_menu.tscn"
+SkillBuildingMenu="*res://Scenes/UI/skill_building_menu.tscn"
+TempleMenu="*res://Scenes/UI/temple_menu.tscn"
+LevelManager="*res://Scripts/LevelManager.gd"
+TempUi="*res://Scenes/UI/temp_ui.tscn"
+SkillManager="*res://Scripts/SkillManager.gd"
+SlManager="*res://Scripts/SLManager.gd"
+CameraManager="*res://Scripts/CameraManager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=4
+window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="res://textures/MdiCircleSlice8.png"
+
+[file_customization]
+
+folder_colors={
+"res://#Build/": "purple",
+"res://Assets/": "red",
+"res://Matirial/": "blue",
+"res://Scenes/": "yellow",
+"res://Scenes/global_scene/": "red",
+"res://Scripts/": "teal",
+"res://blendfile/": "gray",
+"res://textures/": "orange"
+}
+
+[global_group]
+
+ActiveableBuilding=""
+Holo=""
+Enemy=""
+Buildings=""
+Spawner=""
+Foundation=""
+SaveableFoundation=""
+SaveableSite=""
+SaveableBuilding=""
+Statue=""
+SaveableWallGroup=""
+Player=""
+
+[gui]
+
+theme/custom_font="res://Assets/LeeeafHei-Regular.ttf"
+
+[input]
+
+ui_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194319,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":13,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":0,"axis_value":-1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
+]
+}
+ui_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194321,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":14,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":0,"axis_value":1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
+]
+}
+ui_up={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194320,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":11,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":1,"axis_value":-1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null)
+]
+}
+ui_down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194322,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":12,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":1,"axis_value":1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":115,"location":0,"echo":false,"script":null)
+]
+}
+detail={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194328,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+Interacte={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":32,"location":0,"echo":false,"script":null)
+]
+}
+cancel={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+tutorial={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":80,"key_label":0,"unicode":112,"location":0,"echo":false,"script":null)
+]
+}
+click={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(360, 19),"global_position":Vector2(369, 65),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
+
+[layer_names]
+
+3d_physics/layer_1="default"
+3d_physics/layer_2="player"
+3d_physics/layer_3="terrain"
+3d_physics/layer_4="enemy"
+3d_physics/layer_5="wall_for_enemy"
+3d_physics/layer_6="wall_for_player"
+3d_physics/layer_9="地形导航专用层"
+3d_physics/layer_10="ground"
+3d_physics/layer_11="camera_border"
+
+[navigation]
+
+3d/layer_9=""
+3d/size/viewport_height=1080
+3d/size/viewport_width=1920
+3d/size/mode=3
+3d/custom_font="res://Assets/LeeeafHei-Regular.ttf"
+
+[physics]
+
+3d/physics_engine="Jolt Physics (Extension)"

@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://3iecebuydbfi"]
+
+[ext_resource type="Script" uid="uid://dtkkxan0tanv1" path="res://Scenes/Components/day_and_night_ui.gd" id="1_qypr1"]
+
+[node name="DayAndNightUi" type="Control"]
+layout_mode = 3
+anchor_left = 0.821094
+anchor_right = 1.0
+anchor_bottom = 0.185417
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qypr1")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.321728, 0.321728, 0.321728, 1)
+theme_override_font_sizes/font_size = 64
+text = "Day1"

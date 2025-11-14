@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckl4kilxhbqjx"]
+
+[ext_resource type="Script" uid="uid://bg4dkk1vfrl20" path="res://Scenes/Enemy/hit_area.gd" id="1_3gvc2"]
+
+[node name="HurtArea" type="Area3D"]
+script = ExtResource("1_3gvc2")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://bli2kt3ob11dj"]
+
+[ext_resource type="Script" uid="uid://bjn0nsan5t1to" path="res://Scenes/UI/foundation_menu.gd" id="1_jjf20"]
+[ext_resource type="Theme" uid="uid://d2hythucsqfi5" path="res://Assets/Theme/Fornt_theme.tres" id="2_l7142"]
+
+[node name="FoundationMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jjf20")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+anchor_left = 0.183333
+anchor_top = 0.167593
+anchor_right = 0.484375
+anchor_bottom = 0.856481
+offset_top = -1.52588e-05
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 4
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_l7142")
+text = "Building Detial-------------
+---------
+-------------------
+-------------
+-----------
+-------------
+"

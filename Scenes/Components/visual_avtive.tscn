@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d17mprfwp48by"]
+
+[ext_resource type="Script" uid="uid://v0fci72mja5a" path="res://Scenes/Components/visual_avtive.gd" id="1_hybvt"]
+
+[node name="VisualAvtive" type="Node3D"]
+script = ExtResource("1_hybvt")

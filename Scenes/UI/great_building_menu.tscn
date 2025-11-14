@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://bv3npw8u5uvyk"]
+
+[ext_resource type="Script" uid="uid://top0a5i72ey4" path="res://Scenes/UI/great_building_menu.gd" id="1_v8qvs"]
+[ext_resource type="Theme" uid="uid://d2hythucsqfi5" path="res://Assets/Theme/Fornt_theme.tres" id="2_e5b2h"]
+
+[node name="GreatBuildingMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v8qvs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.183333
+anchor_top = 0.167593
+anchor_right = 0.484375
+anchor_bottom = 0.856481
+offset_top = -1.52588e-05
+alignment = 1
+
+[node name="HboxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HboxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 2
+
+[node name="DeleteButton" type="Button" parent="VBoxContainer/HboxContainer/VBoxContainer"]
+layout_mode = 2
+action_mode = 0
+text = "摧毁建筑"
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_e5b2h")
+text = "Building Detial-------------
+---------
+-------------------
+-------------
+-----------
+-------------
+"

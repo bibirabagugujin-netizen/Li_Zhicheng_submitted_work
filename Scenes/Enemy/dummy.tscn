@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cspbc63dgut7d"]
+
+[ext_resource type="Script" uid="uid://316e3qegywi5" path="res://Scenes/Enemy/dummy.gd" id="1_2b3db"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="2_de66q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yfak5"]
+albedo_color = Color(0.982483, 0, 0.0357993, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k6qhu"]
+radius = 2.844
+height = 16.624
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h41iv"]
+
+[node name="Dummy" type="CharacterBody3D" groups=["Enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0008, 0)
+script = ExtResource("1_2b3db")
+enemy_variation = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0165062, 0)
+material_override = SubResource("StandardMaterial3D_yfak5")
+mesh = SubResource("CapsuleMesh_k6qhu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0165062, 0)
+shape = SubResource("CapsuleShape3D_h41iv")
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_de66q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+
+[node name="CombatComponent" type="Node3D" parent="."]
+
+[node name="AttackCdTimer" type="Timer" parent="CombatComponent"]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layers = 4
+avoidance_enabled = true
+debug_enabled = true

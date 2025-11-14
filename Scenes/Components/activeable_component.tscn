@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1gplpxev3du8"]
+
+[ext_resource type="Script" uid="uid://btc0adlsyygcg" path="res://Scenes/Components/activeable_component.gd" id="1_qoii8"]
+
+[node name="ActiveableComponent" type="Node3D"]
+script = ExtResource("1_qoii8")

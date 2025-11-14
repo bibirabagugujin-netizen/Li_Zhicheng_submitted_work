@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bef7ftkh6lnp6"]
+
+[ext_resource type="Script" uid="uid://cd8kk73417t52" path="res://Scripts/DayAndNightManager.gd" id="1_a73ay"]
+
+[node name="DayAndNightManager" type="Node3D"]
+script = ExtResource("1_a73ay")

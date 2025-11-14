@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckuu4bmtbw03w"]
+
+[ext_resource type="Script" uid="uid://dfeo808e3pg4e" path="res://Scenes/Components/allies_targeting_component.gd" id="1_j3ion"]
+
+[node name="AlliesTargetingComponent" type="Node3D"]
+script = ExtResource("1_j3ion")
+attackable_enemy_type = 2
+priority_enemy_variation = 1
+switch_type = 1

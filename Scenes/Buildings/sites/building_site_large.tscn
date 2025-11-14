@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3 uid="uid://dj3n68sxsf8n4"]
+
+[ext_resource type="PackedScene" uid="uid://bpwtxmati1tk6" path="res://blendfile/BuildingSiteLarge.blend" id="1_3ekw8"]
+[ext_resource type="Script" uid="uid://dyjdpnw0p1kxf" path="res://Scenes/Buildings/sites/building_site_large.gd" id="1_o5o0h"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_ubd4d"]
+[ext_resource type="PackedScene" uid="uid://b1gplpxev3du8" path="res://Scenes/Components/activeable_component.tscn" id="3_4tai4"]
+[ext_resource type="PackedScene" uid="uid://bgmuh6ia61pmr" path="res://Scenes/UI/building_phase_ui_4.tscn" id="5_nfjd7"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="6_ylfue"]
+[ext_resource type="PackedScene" uid="uid://d17mprfwp48by" path="res://Scenes/Components/visual_avtive.tscn" id="7_s0m7b"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mfqqm"]
+height = 1.0
+radius = 7.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8a4rm"]
+radius = 0.4
+height = 1.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvduh"]
+vertex_color_use_as_albedo = true
+grow_amount = 2.388
+
+[sub_resource type="BoxMesh" id="BoxMesh_k050t"]
+material = SubResource("StandardMaterial3D_jvduh")
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="Curve" id="Curve_5mxja"]
+_data = [Vector2(0.00361011, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.17098, 0.0, 0, 0]
+point_count = 2
+
+[node name="BuildingSiteLarge" type="Node3D" groups=["ActiveableBuilding", "SaveableSite"]]
+script = ExtResource("1_o5o0h")
+
+[node name="BuildingSiteLarge" parent="." instance=ExtResource("1_3ekw8")]
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_ubd4d")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_mfqqm")
+
+[node name="ActiveableComponent" parent="." instance=ExtResource("3_4tai4")]
+
+[node name="building_phase_UI_4" parent="." instance=ExtResource("5_nfjd7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="AuraGlowing" parent="." instance=ExtResource("6_ylfue")]
+
+[node name="VisualAvtive" parent="." instance=ExtResource("7_s0m7b")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.70258, 0.803272, 1.0773)
+mesh = SubResource("CapsuleMesh_8a4rm")
+skeleton = NodePath("../../ActiveableComponent")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82021, 1.59487, 1.51951)
+mesh = SubResource("CapsuleMesh_8a4rm")
+skeleton = NodePath("../../ActiveableComponent")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.70575, 1.7302, -1.91497)
+mesh = SubResource("CapsuleMesh_8a4rm")
+skeleton = NodePath("../../ActiveableComponent")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.20425, 0.348718, 5.40246)
+mesh = SubResource("CapsuleMesh_8a4rm")
+skeleton = NodePath("../../ActiveableComponent")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.76516, 0.675964, -4.10245)
+mesh = SubResource("CapsuleMesh_8a4rm")
+skeleton = NodePath("../../ActiveableComponent")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8262, 0)
+mesh = SubResource("BoxMesh_k050t")
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector3(0, 1, 0)
+spread = 70.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+damping_min = 10.0
+damping_max = 15.0
+scale_amount_curve = SubResource("Curve_5mxja")
+color = Color(0.233925, 0.233925, 0.233925, 1)

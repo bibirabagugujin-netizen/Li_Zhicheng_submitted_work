@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://c2sxpq1askqdg"]
+
+[ext_resource type="Script" uid="uid://74me8jebfoqb" path="res://Scenes/UI/resorces_ui.gd" id="1_grxie"]
+
+[node name="ResorcesUI" type="Control"]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_grxie")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -12.0
+offset_right = -12.0
+offset_bottom = 11.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.336608, 0.336608, 0.336608, 1)
+theme_override_font_sizes/font_size = 24

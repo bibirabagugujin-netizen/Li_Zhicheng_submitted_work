@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://5iubh1dbuow8"]
+
+[ext_resource type="Script" uid="uid://m0dpsxpuuvbe" path="res://Scenes/Components/defence_building_activeable_component.gd" id="1_7k88s"]
+
+[node name="DefenceBuildingActiveableComponent" type="Node3D"]
+script = ExtResource("1_7k88s")

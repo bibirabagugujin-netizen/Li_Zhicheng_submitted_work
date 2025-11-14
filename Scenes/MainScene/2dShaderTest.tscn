@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://en70csqu7pwp"]
+
+[ext_resource type="Material" uid="uid://dvm6gq6gsenca" path="res://Matirial/RangeRing.tres" id="1_xsdjn"]
+[ext_resource type="Texture2D" uid="uid://bkvkgtco8rqq8" path="res://icon.svg" id="2_06nps"]
+
+[node name="Sprite2D" type="Sprite2D"]
+material = ExtResource("1_xsdjn")
+texture = ExtResource("2_06nps")

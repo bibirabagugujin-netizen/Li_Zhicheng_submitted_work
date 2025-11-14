@@ -1,0 +1,85 @@
+[gd_scene load_steps=15 format=3 uid="uid://bv0q4kc7wqdic"]
+
+[ext_resource type="PackedScene" uid="uid://goreactkuwji" path="res://blendfile/FireCannonTurret.glb" id="1_rogge"]
+[ext_resource type="Script" uid="uid://ie06wvcdn3ic" path="res://Scenes/Buildings/Turrets/basic_turret.gd" id="1_rx84c"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_1encr"]
+[ext_resource type="PackedScene" uid="uid://b35nbtmxsogya" path="res://Scenes/Projectile/AOEFireCannonProjectile.tscn" id="2_wtb6k"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="3_4xom0"]
+[ext_resource type="PackedScene" uid="uid://5iubh1dbuow8" path="res://Scenes/Components/defence_building_activeable_component.tscn" id="4_ln1pw"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="5_1obqp"]
+[ext_resource type="PackedScene" uid="uid://ckuu4bmtbw03w" path="res://Scenes/Components/allies_targeting_component.tscn" id="6_kyo2v"]
+[ext_resource type="PackedScene" uid="uid://ckl4kilxhbqjx" path="res://Scenes/Components/hurt_area.tscn" id="7_jmbgy"]
+[ext_resource type="PackedScene" uid="uid://dujuokiiyry1q" path="res://Scenes/Components/range_ring.tscn" id="10_s0n58"]
+[ext_resource type="PackedScene" uid="uid://d17mprfwp48by" path="res://Scenes/Components/visual_avtive.tscn" id="11_2yfeb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l7pmm"]
+size = Vector3(4, 10, 4)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1rkvj"]
+height = 0.5
+radius = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1dask"]
+size = Vector3(5, 8, 5)
+
+[node name="FireCannonTurret" type="Node3D" groups=["ActiveableBuilding", "Buildings", "SaveableBuilding"]]
+script = ExtResource("1_rx84c")
+fire_cd = 2.0
+basic_damage = 10
+projectile = ExtResource("2_wtb6k")
+aoe_radius = 5.0
+menu_name = "TurretMenu"
+building_name = "fire_cannon_turret"
+upgrade_name_1 = "n"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+building_type = 1
+
+[node name="FireCannonTurret" parent="." instance=ExtResource("1_rogge")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionComponent" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0287399, 3.71497, -0.00805092)
+shape = SubResource("BoxShape3D_l7pmm")
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_1encr")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_1rkvj")
+
+[node name="AuraGlowing" parent="." instance=ExtResource("3_4xom0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.38895, 0)
+
+[node name="DefenceBuildingActiveableComponent" parent="." instance=ExtResource("4_ln1pw")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("5_1obqp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.30872, 0)
+max_health = 300
+
+[node name="AlliesTargetingComponent" parent="." instance=ExtResource("6_kyo2v")]
+attackable_enemy_type = 0
+range = 40.0
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3537, 0)
+
+[node name="HurtArea" parent="." instance=ExtResource("7_jmbgy")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95233, 0)
+shape = SubResource("BoxShape3D_1dask")
+
+[node name="RangeRing" parent="." instance=ExtResource("10_s0n58")]
+r = 40.0
+
+[node name="VisualAvtive" parent="." instance=ExtResource("11_2yfeb")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="VisualAvtive"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+light_color = Color(1, 0.7415, 0.53, 1)
+light_energy = 4.0

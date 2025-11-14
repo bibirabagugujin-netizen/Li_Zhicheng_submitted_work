@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2lmaw22wuuiy"]
+
+[ext_resource type="Script" uid="uid://4esaj4nmc40i" path="res://Scenes/Projectile/StandardProjectile.gd" id="1_65qb0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qbhyn"]
+radius = 2.0
+
+[node name="CannonProjectile" type="Node3D"]
+script = ExtResource("1_65qb0")
+speed = 70
+life_time = 1.0
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D"]
+radius = 0.6
+
+[node name="HitArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0495487, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+shape = SubResource("SphereShape3D_qbhyn")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]

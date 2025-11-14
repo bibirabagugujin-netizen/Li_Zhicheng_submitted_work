@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dvm6gq6gsenca"]
+
+[ext_resource type="Shader" path="res://Matirial/RangeRing.gdshader" id="1_fmwxe"]
+
+[resource]
+shader = ExtResource("1_fmwxe")
+shader_parameter/width = 0.01
+shader_parameter/circle_color = Color(0.758387, 0.875553, 0.916684, 1)

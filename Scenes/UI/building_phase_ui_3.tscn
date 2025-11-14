@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3 uid="uid://bcaehean7dke0"]
+
+[ext_resource type="Script" uid="uid://dag3tlt71t0ym" path="res://Scenes/UI/building_phase_ui_3.gd" id="1_vajff"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_acn1f"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2rw5"]
+bg_color = Color(0.466667, 0.462745, 0.439216, 0.121569)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3nx4h"]
+bg_color = Color(0.990815, 0.998517, 0.987956, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njt4p"]
+bg_color = Color(0.466667, 0.462745, 0.439216, 0.121569)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_043rd"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="building_phase_UI_3" type="Node3D"]
+script = ExtResource("1_vajff")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+billboard = 1
+texture = SubResource("ViewportTexture_acn1f")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(400, 400)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewport"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.0
+offset_right = 12.0
+offset_bottom = 10.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_y2rw5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3nx4h")
+max_value = 1.0
+show_percentage = false
+
+[node name="ProgressBar2" type="ProgressBar" parent="SubViewport/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_njt4p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_043rd")
+min_value = 1.0
+max_value = 2.0
+value = 1.0
+show_percentage = false
+
+[node name="ProgressBar3" type="ProgressBar" parent="SubViewport/HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_njt4p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_043rd")
+min_value = 2.0
+max_value = 3.0
+value = 2.0
+show_percentage = false

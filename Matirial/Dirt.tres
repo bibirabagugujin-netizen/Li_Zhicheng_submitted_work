@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://g2bvgc8kolxd"]
+
+[ext_resource type="Shader" uid="uid://ce27u1i6sp55m" path="res://Matirial/highlight.gdshader" id="1_sip8u"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_sip8u")
+shader_parameter/highligh_threshold = 1.0
+shader_parameter/albedo = Color(0.67, 0.62645, 0.4958, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)

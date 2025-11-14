@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dujuokiiyry1q"]
+
+[ext_resource type="Script" uid="uid://xco2ddufxluq" path="res://Scenes/Components/range_ring.gd" id="1_6okqr"]
+
+[node name="RangeRing" type="Node3D"]
+script = ExtResource("1_6okqr")

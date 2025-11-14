@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bvw1lmxh7vmhd"]
+
+[ext_resource type="Shader" uid="uid://cnefpoxwuixe3" path="res://Matirial/warning_indicator.tres" id="1_uluix"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_uluix")
+shader_parameter/Color = Color(1, 0.95, 0.25, 1)

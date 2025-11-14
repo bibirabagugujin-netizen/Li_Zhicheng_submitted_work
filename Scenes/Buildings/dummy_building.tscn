@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://h42wsyflrbfe"]
+
+[ext_resource type="PackedScene" uid="uid://dnmlhp5r7o6na" path="res://blendfile/House.glb" id="1_5pyix"]
+[ext_resource type="Script" uid="uid://diof3c0jgprd2" path="res://Scenes/Buildings/dummy_building.gd" id="1_vk0j0"]
+[ext_resource type="PackedScene" uid="uid://c3mh8hcex4ifu" path="res://Scenes/Components/health_component.tscn" id="2_xv6j2"]
+
+[node name="dummy_building" type="Node3D" groups=["Buildings"]]
+visible = false
+script = ExtResource("1_vk0j0")
+menu_name = "BasicMenu"
+building_name = "dummy_building"
+upgrade_name_1 = "n"
+upgrade_name_2 = "n"
+upgrade_name_3 = "n"
+upgrade_name_4 = "n"
+building_type = 3
+
+[node name="House" parent="." instance=ExtResource("1_5pyix")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_xv6j2")]

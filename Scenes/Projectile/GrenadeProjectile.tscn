@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://dytk4we20gw5k"]
+
+[ext_resource type="Script" uid="uid://rhf3bjsl5fjo" path="res://Scenes/Projectile/aoe_cannon_projectile.gd" id="1_vk2kr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qbhyn"]
+radius = 2.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p6aok"]
+radius = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4asc"]
+shading_mode = 0
+albedo_color = Color(0.741508, 0.685948, 0.626839, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_57art"]
+material = SubResource("StandardMaterial3D_o4asc")
+
+[sub_resource type="Curve" id="Curve_mli73"]
+_data = [Vector2(0, 0), 0.0, 17.6557, 0, 0, Vector2(0.141, 1), -0.23654, -0.23654, 0, 0, Vector2(0.161826, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.23688, 0.0, 0, 0]
+point_count = 4
+
+[node name="GrenadeProjectile" type="Node3D"]
+script = ExtResource("1_vk2kr")
+speed = 10
+damage = 10
+life_time = 4.0
+max_parabola = 60
+min_parabola = 40
+aoe_radius = 7.0
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D"]
+radius = 0.4
+
+[node name="HitArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0495487, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+shape = SubResource("SphereShape3D_qbhyn")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="EffectArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EffectArea"]
+shape = SubResource("SphereShape3D_p6aok")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+emitting = false
+amount = 2
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_57art")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.2
+emission_ring_inner_radius = 0.0
+spread = 0.0
+gravity = Vector3(0, 2, 0)
+scale_amount_curve = SubResource("Curve_mli73")
+
+[connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]

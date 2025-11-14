@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://bb3vrqi3xurf7"]
+
+[ext_resource type="Script" uid="uid://cgmbiyxelbvjl" path="res://Scenes/Buildings/Foundations/dedicated_foundation.gd" id="1_ydy8e"]
+[ext_resource type="PackedScene" uid="uid://c0xutoar33obc" path="res://Scenes/Components/interactive_area.tscn" id="2_yyiog"]
+[ext_resource type="PackedScene" uid="uid://dgcp46xpvhtwg" path="res://Scenes/Components/aura_glowing.tscn" id="3_dalbn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fvr70"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lf2qa"]
+height = 1.0
+radius = 3.0
+
+[node name="DedicatedFoundation" type="Node3D" groups=["Foundation", "SaveableFoundation"]]
+script = ExtResource("1_ydy8e")
+
+[node name="Skin" type="CSGMesh3D" parent="."]
+mesh = SubResource("BoxMesh_fvr70")
+
+[node name="InteractiveArea" parent="." instance=ExtResource("2_yyiog")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractiveArea"]
+shape = SubResource("CylinderShape3D_lf2qa")
+
+[node name="AuraGlowing" parent="." instance=ExtResource("3_dalbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
